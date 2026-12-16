@@ -1,0 +1,17 @@
+syntax = "proto3";
+option csharp_namespace = "TicketContracts";
+
+service Tickets {
+  rpc GetAvailability (ResourceRequest) returns (SeatReply);
+  rpc Reserve (SeatRequest) returns (SeatReply);
+  rpc Adjust (SeatRequest) returns (SeatReply);
+  rpc Release (BookingRequest) returns (SeatReply);
+  rpc Reset (ResetRequest) returns (ResetReply);
+}
+
+message ResourceRequest { string resource_id = 1; }
+message SeatRequest { string booking_id = 1; string resource_id = 2; int32 seats = 3; }
+message BookingRequest { string booking_id = 1; }
+message SeatReply { string resource_id = 1; int32 remaining = 2; }
+message ResetRequest {}
+message ResetReply {}
