@@ -1,0 +1,11 @@
+{
+  "assignmentNumber": 4018,
+  "project": "Events: Booking / Ticket capacity",
+  "namespace": "scm-4018",
+  "maxSeatsPerBooking": 3,
+  "resources": {
+    "4018-R1": 4038,
+    "4018-R2": 4043,
+    "4018-R3": 4048
+  }
+}

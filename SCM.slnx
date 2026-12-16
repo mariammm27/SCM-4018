@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BookingService/BookingService.csproj" />
+  <Project Path="TestClient/TestClient.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+  <Project Path="TicketService/TicketService.csproj" />
+</Solution>
