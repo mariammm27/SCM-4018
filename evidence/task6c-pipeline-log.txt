@@ -1,0 +1,221 @@
+=== SCM-4018 pipeline started Mon Dec 21 00:46:41 EET 2026 ===
+Commit: 747c623
+?? "evidence/Screenshot 2026-12-21 at 12.38.40\342\200\257am.png"
+?? "evidence/Screenshot 2026-12-21 at 12.38.51\342\200\257am.png"
+?? "evidence/Screenshot 2026-12-21 at 12.40.04\342\200\257am.png"
+?? "evidence/Screenshot 2026-12-21 at 12.40.56\342\200\257am.png"
+?? evidence/task6c-pipeline-log.txt
+?? pipeline.sh
+
+--- Stage 1: build ---
+/Users/user/SCM-4018/BookingService/BookingService.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/Users/user/SCM-4018/SCM.slnx]
+/Users/user/SCM-4018/BookingService/BookingService.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+
+Build succeeded.
+
+/Users/user/SCM-4018/BookingService/BookingService.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/Users/user/SCM-4018/SCM.slnx]
+/Users/user/SCM-4018/BookingService/BookingService.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.84
+
+--- Stage 2: unit tests ---
+Test run for /Users/user/SCM-4018/Tests/bin/Release/net10.0/Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 9 ms - Tests.dll (net10.0)
+
+--- Stage 3: API tests against local services (ports 6001/6002) ---
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:6002
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /Users/user/SCM-4018/TicketService
+SCM-4018 test run  Mon Dec 21 00:46:50 EET 2026
+REST/SOAP base: http://localhost:6001    WebSocket: ws://localhost:6001/ws
+
+== 0. Preflight and reset ==
+  PASS  admin reset returns 204
+  PASS  seed capacity 4018-R1 = 4038 (read via SOAP -> gRPC)
+  PASS  seed capacity 4018-R2 = 4043 (read via SOAP -> gRPC)
+  PASS  seed capacity 4018-R3 = 4048 (read via SOAP -> gRPC)
+
+== 1. JWT: missing, invalid and expired tokens ==
+  PASS  POST without token -> 401
+  PASS  GET without token -> 401
+  PASS  expired token -> 401
+  PASS  token with wrong signature -> 401
+  PASS  malformed token -> 401
+fail: Microsoft.Extensions.Hosting.Internal.Host[11]
+      Hosting failed to start
+      System.IO.IOException: Failed to bind to address http://127.0.0.1:6001: address already in use.
+       ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
+       ---> System.Net.Sockets.SocketException (48): Address already in use
+         at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+         at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+         at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+         --- End of inner exception stack trace ---
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+         at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+         at CoreWCF.Configuration.WrappingIServer.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+         at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+         at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+         at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+  PASS  rejected requests changed nothing (R1 still 4038)
+
+== 2. Roles: PUT and DELETE are admin only ==
+Unhandled exception. System.IO.IOException: Failed to bind to address http://127.0.0.1:6001: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Address already in use
+ ---> System.Net.Sockets.SocketException (48): Address already in use
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at CoreWCF.Configuration.WrappingIServer.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in /Users/user/SCM-4018/BookingService/Program.cs:line 199
+  PASS  user PUT -> 403
+  PASS  user DELETE -> 403
+  PASS  user reset -> 403
+  PASS  admin DELETE passes security (unknown id -> 404)
+
+== 3. REST create, read and validation ==
+  PASS  POST create (2 seats) -> 201
+  PASS  create returns remaining 4036
+  PASS  GET by id -> 200
+  PASS  GET shows status Active
+  PASS  GET unknown id -> 404
+  PASS  boundary: exactly 3 seats (the limit) -> 201
+  PASS  R2 remaining 4040 after 3 seats
+  PASS  boundary: 4 seats (over limit) -> 400
+  PASS  0 seats -> 400
+  PASS  negative seats -> 400
+  PASS  missing resourceId -> 400
+  PASS  unknown resource rejected
+  PASS  rejected creates left R1 unchanged (4036)
+  PASS  rejected creates left R2 unchanged (4040)
+
+== 4. REST update (admin) ==
+  PASS  PUT 2 -> 3 seats -> 200
+  PASS  update returns remaining 4035
+  PASS  PUT over the 3-seat limit -> 400
+  PASS  rejected update left R1 unchanged (4035)
+  PASS  PUT unknown id -> 404
+
+== 5. Cancel, and no duplicate release ==
+  PASS  DELETE (cancel) -> 200
+  PASS  cancel returns the seats (R1 back to 4038)
+  PASS  second cancel -> 409
+  PASS  duplicate cancel did not release again (R1 still 4038)
+  PASS  update of a cancelled booking -> 409
+  PASS  GET shows status Cancelled
+
+== 6. SOAP: valid response reflecting REST, and a SOAP Fault ==
+  PASS  WSDL is served
+  PASS  SOAP valid request -> 200
+  PASS  SOAP response has Remaining
+  PASS  REST booking on R2 -> 201
+  PASS  SOAP reflects the REST booking (one seat fewer)
+  PASS  SOAP invalid resource -> HTTP 500
+  PASS  SOAP Fault returned
+  PASS  Fault is a client fault
+  PASS  Fault names the resource
+
+== 7. WebSocket: subscribe, acknowledgement, validation, notifications ==
+  PASS  TestClient builds
+  PASS  subscribe is acknowledged
+  PASS  created event received
+  PASS  updated event received
+  PASS  cancelled event received
+  PASS  event carries the transaction id
+  PASS  event carries the resource id
+  PASS  event carries remaining capacity
+  PASS  subscribers of R3 are not notified about R2
+  PASS  unknown resource gets a validation error
+  PASS  handshake with an invalid token is rejected (401)
+
+== 8. Insufficient capacity and exact exhaustion (R3) ==
+  filling R3: 1349 bookings of 3 seats, leaving 1 (takes a minute)...
+    ... 300/1349
+    ... 600/1349
+    ... 900/1349
+    ... 1200/1349
+  PASS  all 1349 filling bookings accepted
+  PASS  R3 has 1 seat(s) left
+  PASS  booking more than remaining -> 409
+  PASS  insufficient capacity left R3 unchanged
+  PASS  booking exactly the remaining seats -> 201
+  PASS  R3 is now sold out (0)
+  PASS  booking when sold out -> 409
+
+== 9. gRPC failure: Service B down ==
+  SKIPPED (set B_STOP and B_START to run this test)
+
+== 10. Cleanup ==
+  PASS  final reset -> 204
+
+RESULT: 67 passed, 0 failed
+./pipeline.sh: line 39: 11336 Abort trap: 6           ( cd BookingService && TicketService__Url=http://localhost:6002 exec dotnet bin/Release/net10.0/BookingService.dll --urls http://localhost:6001 )
+
+--- Stage 4: build Docker images ---
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+sha256:6dced8523a920ee1c04c1409136197cecef12ae54df80a4fbbacc462e1742060
+sha256:bee247585b96b38ded192528d9d54528ce697c9a724e02666f41856b9454fa4e
+
+--- Stage 5: load images into kind ---
+Switched to context "kind-scm-4018".
+Image: "scm-4018-booking:1.1" with ID "sha256:6dced8523a920ee1c04c1409136197cecef12ae54df80a4fbbacc462e1742060" not yet present on node "scm-4018-control-plane", loading...
+Image: "scm-4018-ticket:1.0" with ID "sha256:bee247585b96b38ded192528d9d54528ce697c9a724e02666f41856b9454fa4e" not yet present on node "scm-4018-control-plane", loading...
+
+--- Stage 6: deploy to Kubernetes ---
+namespace/scm-4018 unchanged
+Warning: resource secrets/scm-4018-secrets is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+secret/scm-4018-secrets configured
+deployment.apps/ticket unchanged
+service/ticket-service unchanged
+deployment.apps/booking unchanged
+service/booking-service unchanged
+deployment "ticket" successfully rolled out
+deployment "booking" successfully rolled out
+NAME                       READY   STATUS    RESTARTS   AGE
+booking-58584f9654-k6rzr   1/1     Running   0          25m
+ticket-56d7b79f69-q2kmc    1/1     Running   0          19m
+
+=== PIPELINE SUCCEEDED Mon Dec 21 00:47:55 EET 2026 ===
