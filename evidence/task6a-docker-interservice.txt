@@ -1,0 +1,1 @@
+{"booking":{"id":"9e8b3bcce49f41a394b90f63ab05434c","resourceId":"4018-R1","seats":2,"status":"Active"},"remaining":4036}
