@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: booking
-          image: scm-4018-booking:1.0
+          image: scm-4018-booking:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5001

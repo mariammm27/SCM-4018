@@ -11,14 +11,15 @@ if (string.IsNullOrEmpty(token))
     return;
 }
 
+var url = Environment.GetEnvironmentVariable("WS_URL") ?? "ws://localhost:5001/ws";
 using var ws = new ClientWebSocket();
 // The JWT travels in the handshake headers, so the server can reject us before the connection opens.
 ws.Options.SetRequestHeader("Authorization", $"Bearer {token}");
 
 try
 {
-    await ws.ConnectAsync(new Uri("ws://localhost:5001/ws"), CancellationToken.None);
-    Console.WriteLine("Connected to ws://localhost:5001/ws");
+    await ws.ConnectAsync(new Uri(url), CancellationToken.None);
+    Console.WriteLine($"Connected to {url}");
 
     // One JSON message to subscribe to one resource
     var subscribe = Encoding.UTF8.GetBytes($"{{\"action\":\"subscribe\",\"resourceId\":\"{resource}\"}}");

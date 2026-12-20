@@ -79,7 +79,7 @@ public class AvailabilityService : IAvailabilityService
         {
             // Service B is down or failing -> SOAP Fault, code "Server"
             throw new FaultException(new FaultReason("Capacity service unavailable"),
-                FaultCode.CreateReceiverFaultCode(null));
+              new FaultCode("Server"));
         }
     }
 

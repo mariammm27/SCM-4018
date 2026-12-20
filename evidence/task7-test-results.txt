@@ -1,0 +1,104 @@
+SCM-4018 test run  Mon Dec 21 00:27:10 EET 2026
+REST/SOAP base: http://localhost:6001    WebSocket: ws://localhost:6001/ws
+
+== 0. Preflight and reset ==
+  PASS  admin reset returns 204
+  PASS  seed capacity 4018-R1 = 4038 (read via SOAP -> gRPC)
+  PASS  seed capacity 4018-R2 = 4043 (read via SOAP -> gRPC)
+  PASS  seed capacity 4018-R3 = 4048 (read via SOAP -> gRPC)
+
+== 1. JWT: missing, invalid and expired tokens ==
+  PASS  POST without token -> 401
+  PASS  GET without token -> 401
+  PASS  expired token -> 401
+  PASS  token with wrong signature -> 401
+  PASS  malformed token -> 401
+  PASS  rejected requests changed nothing (R1 still 4038)
+
+== 2. Roles: PUT and DELETE are admin only ==
+  PASS  user PUT -> 403
+  PASS  user DELETE -> 403
+  PASS  user reset -> 403
+  PASS  admin DELETE passes security (unknown id -> 404)
+
+== 3. REST create, read and validation ==
+  PASS  POST create (2 seats) -> 201
+  PASS  create returns remaining 4036
+  PASS  GET by id -> 200
+  PASS  GET shows status Active
+  PASS  GET unknown id -> 404
+  PASS  boundary: exactly 3 seats (the limit) -> 201
+  PASS  R2 remaining 4040 after 3 seats
+  PASS  boundary: 4 seats (over limit) -> 400
+  PASS  0 seats -> 400
+  PASS  negative seats -> 400
+  PASS  missing resourceId -> 400
+  PASS  unknown resource rejected
+  PASS  rejected creates left R1 unchanged (4036)
+  PASS  rejected creates left R2 unchanged (4040)
+
+== 4. REST update (admin) ==
+  PASS  PUT 2 -> 3 seats -> 200
+  PASS  update returns remaining 4035
+  PASS  PUT over the 3-seat limit -> 400
+  PASS  rejected update left R1 unchanged (4035)
+  PASS  PUT unknown id -> 404
+
+== 5. Cancel, and no duplicate release ==
+  PASS  DELETE (cancel) -> 200
+  PASS  cancel returns the seats (R1 back to 4038)
+  PASS  second cancel -> 409
+  PASS  duplicate cancel did not release again (R1 still 4038)
+  PASS  update of a cancelled booking -> 409
+  PASS  GET shows status Cancelled
+
+== 6. SOAP: valid response reflecting REST, and a SOAP Fault ==
+  PASS  WSDL is served
+  PASS  SOAP valid request -> 200
+  PASS  SOAP response has Remaining
+  PASS  REST booking on R2 -> 201
+  PASS  SOAP reflects the REST booking (one seat fewer)
+  PASS  SOAP invalid resource -> HTTP 500
+  PASS  SOAP Fault returned
+  PASS  Fault is a client fault
+  PASS  Fault names the resource
+
+== 7. WebSocket: subscribe, acknowledgement, validation, notifications ==
+  PASS  TestClient builds
+  PASS  subscribe is acknowledged
+  PASS  created event received
+  PASS  updated event received
+  PASS  cancelled event received
+  PASS  event carries the transaction id
+  PASS  event carries the resource id
+  PASS  event carries remaining capacity
+  PASS  subscribers of R3 are not notified about R2
+  PASS  unknown resource gets a validation error
+  PASS  handshake with an invalid token is rejected (401)
+
+== 8. Insufficient capacity and exact exhaustion (R3) ==
+  filling R3: 1349 bookings of 3 seats, leaving 1 (takes a minute)...
+    ... 300/1349
+    ... 600/1349
+    ... 900/1349
+    ... 1200/1349
+  PASS  all 1349 filling bookings accepted
+  PASS  R3 has 1 seat(s) left
+  PASS  booking more than remaining -> 409
+  PASS  insufficient capacity left R3 unchanged
+  PASS  booking exactly the remaining seats -> 201
+  PASS  R3 is now sold out (0)
+  PASS  booking when sold out -> 409
+
+== 9. gRPC failure: Service B down ==
+  PASS  REST create while Service B is down -> 503
+  PASS  no successful booking is returned
+  PASS  SOAP while Service B is down -> fault 500
+  PASS  SOAP fault says the capacity service is unavailable
+  PASS  reset after Service B restart -> 204
+  PASS  system recovered (R1 back to 4038)
+
+== 10. Cleanup ==
+  PASS  final reset -> 204
+
+RESULT: 73 passed, 0 failed
