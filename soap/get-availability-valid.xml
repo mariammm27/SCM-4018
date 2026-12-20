@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:s="urn:scm-4018">
+  <soap:Body>
+    <s:GetAvailability>
+      <s:resourceId>4018-R1</s:resourceId>
+    </s:GetAvailability>
+  </soap:Body>
+</soap:Envelope>

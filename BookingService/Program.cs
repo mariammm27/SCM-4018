@@ -9,11 +9,13 @@ using TicketContracts;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.AddScmAuth();
+builder.AddScmSoap();
 builder.Services.AddGrpcClient<Tickets.TicketsClient>(o =>
     o.Address = new Uri(builder.Configuration["TicketService:Url"] ?? "http://localhost:5002"));
 
 var app = builder.Build();
 app.UseWebSockets();
+app.UseScmSoap();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapOpenApi().AllowAnonymous();
