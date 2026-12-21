@@ -1,0 +1,112 @@
+openapi: 3.0.3
+info:
+  title: SCM-4018 Booking API
+  version: "1.1"
+  description: Event bookings (max 3 seats per booking). Resources 4018-R1, 4018-R2, 4018-R3.
+servers:
+  - url: http://localhost:5001
+security:
+  - bearerAuth: []
+paths:
+  /api/bookings:
+    post:
+      summary: Create a booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BookingInput" }
+            example: { resourceId: "4018-R1", seats: 2 }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BookingResult" }
+              example:
+                booking: { id: "b63a8cd0e9484b628c7c779a94234424", resourceId: "4018-R1", seats: 2, status: "Active" }
+                remaining: 4036
+        "400": { description: Invalid input or more than 3 seats }
+        "401": { description: Missing or invalid token }
+        "404": { description: Unknown resource }
+        "409": { description: Not enough seats }
+        "503": { description: Capacity service unavailable }
+  /api/bookings/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      summary: Get a booking by id
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Booking" }
+              example: { id: "b63a8cd0e9484b628c7c779a94234424", resourceId: "4018-R1", seats: 2, status: "Active" }
+        "401": { description: Missing or invalid token }
+        "404": { description: Not found }
+    put:
+      summary: Update a booking (admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BookingInput" }
+            example: { resourceId: "4018-R2", seats: 3 }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BookingResult" }
+              example:
+                booking: { id: "b63a8cd0e9484b628c7c779a94234424", resourceId: "4018-R2", seats: 3, status: "Active" }
+                remaining: 4040
+        "400": { description: Invalid input or more than 3 seats }
+        "401": { description: Missing or invalid token }
+        "403": { description: Not an administrator }
+        "404": { description: Not found }
+        "409": { description: Cancelled booking or not enough seats }
+    delete:
+      summary: Cancel a booking (admin only)
+      responses:
+        "200":
+          description: Cancelled
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BookingResult" }
+              example:
+                booking: { id: "b63a8cd0e9484b628c7c779a94234424", resourceId: "4018-R1", seats: 2, status: "Cancelled" }
+                remaining: 4038
+        "401": { description: Missing or invalid token }
+        "403": { description: Not an administrator }
+        "404": { description: Not found }
+        "409": { description: Already cancelled }
+  /api/reset:
+    post:
+      summary: Reset seed data (admin only, development use)
+      responses:
+        "204": { description: Data reset to 4038 / 4043 / 4048 }
+        "403": { description: Not an administrator }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    BookingInput:
+      type: object
+      required: [resourceId, seats]
+      properties:
+        resourceId: { type: string, enum: ["4018-R1", "4018-R2", "4018-R3"] }
+        seats: { type: integer, minimum: 1, maximum: 3 }
+    Booking:
+      type: object
+      properties:
+        id: { type: string }
+        resourceId: { type: string }
+        seats: { type: integer }
+        status: { type: string, enum: [Active, Cancelled] }
+    BookingResult:
+      type: object
+      properties:
+        booking: { $ref: "#/components/schemas/Booking" }
+        remaining: { type: integer }
